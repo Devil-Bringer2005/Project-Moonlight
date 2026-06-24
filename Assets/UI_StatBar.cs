@@ -1,0 +1,36 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+
+namespace GS
+{
+    public class UI_StatBar : MonoBehaviour
+    {
+        private Slider slider;
+        // Variable to scale bar size depending on Stat (Higher stat longer the bar)
+
+        // Secondary bar behind the first , for polish effect (Yellow bar to show how much action/damage taken away from current stat)
+
+
+        protected virtual void Awake()
+        {
+            slider = GetComponent<Slider>();
+        }
+
+        public virtual void SetStat(int newValue) 
+        {
+            slider.value = newValue;
+        }
+
+        public virtual void SetMaxStat(int maxValue)
+        {
+            slider.maxValue = maxValue;
+            slider.value = maxValue;
+        }
+    }
+
+
+}
+
